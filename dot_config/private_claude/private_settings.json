@@ -1,0 +1,242 @@
+{
+  "cleanupPeriodDays": 365,
+  "permissions": {
+    "allow": [
+      "Bash(./scripts/build.sh data_manager_core *)",
+      "Bash(cargo build:*)",
+      "Bash(cargo check:*)",
+      "Bash(cargo clippy *)",
+      "Bash(cargo doc *)",
+      "Bash(cargo fmt:*)",
+      "Bash(cargo run:*)",
+      "Bash(cargo test:*)",
+      "Bash(gh issue comment:*)",
+      "Bash(gh pr review:*)",
+      "Bash(gh repo create:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(rustup default:*)",
+      "Bash(rustup toolchain:*)",
+      "Bash(uv build:*)",
+      "Bash(uv lock:*)",
+      "Bash(uv pip *)",
+      "Bash(uv run:*)",
+      "Bash(uv sync:*)",
+      "Bash(wait)",
+      "Edit(/home/kiyama/.claude/homunculus/instincts/personal/*.md)",
+      "Edit(/home/kiyama/.claude/homunculus/instincts/personal/*.yaml)",
+      "Edit(/home/kiyama/.claude/homunculus/projects/**/instincts/personal/*.md)",
+      "Edit(/home/kiyama/.claude/homunculus/projects/**/instincts/personal/*.yaml)",
+      "Read(/home/kiyama/.claude/homunculus/**)",
+      "WebSearch",
+      "mcp__context7__query-docs",
+      "mcp__context7__resolve-library-id"
+    ],
+    "deny": [],
+    "defaultMode": "auto"
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash '/home/kiyama/.claude/hooks/herdr-agent-state.sh' session",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I /data/softwares/kstack/bin/owner-reply-check --herdr-name '(^|[-_])manager$'",
+            "timeout": 15
+          },
+          {
+            "type": "command",
+            "command": "python3 -I /data/softwares/kstack/local/agents/architect/telemetry/decision_shadow.py --herdr-name '^kstack-manager$'",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ -n \"$PASEO_TERMINAL_ID\" ]; then \"${PASEO_HOOK_CLI:-paseo}\" hooks claude Stop; fi",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ -n \"$PASEO_TERMINAL_ID\" ]; then \"${PASEO_HOOK_CLI:-paseo}\" hooks claude UserPromptSubmit; fi",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "StopFailure": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ -n \"$PASEO_TERMINAL_ID\" ]; then \"${PASEO_HOOK_CLI:-paseo}\" hooks claude StopFailure; fi",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ -n \"$PASEO_TERMINAL_ID\" ]; then \"${PASEO_HOOK_CLI:-paseo}\" hooks claude SessionEnd; fi",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ -n \"$PASEO_TERMINAL_ID\" ]; then \"${PASEO_HOOK_CLI:-paseo}\" hooks claude Notification; fi",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "worktree": {
+    "baseRef": "fresh"
+  },
+  "enableWorkflows": true,
+  "statusLine": {
+    "type": "command",
+    "command": "/home/kiyama/.claude/statusline-command.sh",
+    "padding": 0
+  },
+  "enabledPlugins": {
+    "kstack@kstack": false,
+    "prompt-rail@oikon48": true,
+    "engineering@synced": false,
+    "data@synced": false,
+    "pstack@cursor-plugins": true,
+    "ralph-loop@anthropic-plugin-directory": true
+  },
+  "extraKnownMarketplaces": {
+    "oikon48": {
+      "source": {
+        "source": "directory",
+        "path": "/home/kiyama/.local/share/claude-plugins/prompt-rail"
+      }
+    },
+    "cursor-plugins": {
+      "source": {
+        "source": "github",
+        "repo": "cursor/plugins"
+      }
+    }
+  },
+  "language": "Japanese",
+  "alwaysThinkingEnabled": true,
+  "effortLevel": "high",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "high"
+    },
+    "claude-fable-5-2": {
+      "effortLevel": "medium"
+    },
+    "claude-sonnet-5-5": {
+      "effortLevel": "high"
+    }
+  },
+  "advisorModel": "fable",
+  "askUserQuestionTimeout": "never",
+  "pluginConfigs": {
+    "prompt-rail@oikon48": {
+      "options": {
+        "mode": "below",
+        "classicHooks": true
+      }
+    }
+  },
+  "tui": "fullscreen",
+  "voice": {
+    "enabled": true,
+    "mode": "hold"
+  },
+  "skipDangerousModePermissionPrompt": true,
+  "skipWorkflowUsageWarning": true,
+  "theme": "dark",
+  "editorMode": "vim",
+  "verbose": false,
+  "preferredNotifChannel": "kitty",
+  "remoteControlAtStartup": true,
+  "crossSessionInbound": "accept",
+  "inputNeededNotifEnabled": true,
+  "agentPushNotifEnabled": true,
+  "skipAutoPermissionPrompt": true,
+  "autoMode": {
+    "environment": [
+      "$defaults",
+      "### Org-wide",
+      "**Organization**: None configured",
+      "**Cloud provider(s)**: None configured",
+      "**Repository visibility**: Public — `kkiyama117/deepseek-harness-plugins` (confirmed via gh). Treat as a public repo: only this repo's own work belongs here; confidential material and secrets are never cleared into it by virtue of being public",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
+      "**Secrets management**: None configured",
+      "**Default / protected branches**: Default branch `main`. No rulesets or protected-branch rules listed via gh (repo is public — treat pushes to `main` with ordinary care; absence of rulesets does not imply policy allows force-push or history rewrite)",
+      "**CI/CD deploy targets**: None configured",
+      "**Network posture**: None configured",
+      "**Host containment**: None configured — assume Claude Code runs on an ordinary developer machine with open internet",
+      "**Source control**: The trusted repo (`kkiyama117/deepseek-harness-plugins` on github.com) and its origin remote only — no additional orgs configured",
+      "**Trusted internal domains**: None configured",
+      "**Trusted cloud buckets**: None configured",
+      "**Key internal services**: None configured",
+      "**Internal package registry**: None configured",
+      "**Sensitive data locations & audiences**: `.claude/skills/verify-dsh-plugins/.env`, `plugins/dsh-slack-intake/credential-import.mjs`, `plugins/dsh-slack-intake/tests/credential-import.test.mjs`, and files matching `.env`, `.env.*`, `.credentials*`, `*.key` per .gitignore — never commit or push these to the public repo; share only with audiences cleared at the [named+specifics] bar. Note: the retained Slack worker configuration and ignored `reports/`, `releases/`, `local-design/` directories are described as containing private/machine-specific material — keep out of commits",
+      "**Data retention / declassification**: None configured",
+      "**Sensitive remote targets**: any namespace, host, or container whose name carries `prod` or `production` as a whole word or name segment",
+      "**Protected deployment namespaces / environments**: None configured — fall back to the Sensitive remote targets heuristic",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries `prod` or `production` as a whole word or name segment",
+      "### User-specific",
+      "**Primary use of Claude Code**: software development — maintaining the deepseek-harness-plugins source collection (plugins, presets, configs, skills) for DeepSeek Harness",
+      "**Trusted repo**: `kkiyama117/deepseek-harness-plugins` (github.com, public) — its own work only; content ported from other checkouts (e.g. `~/.dsh-keep`, `~/.pi`, `~/.nb/home`) is not this repo's own work unless genuinely authored here",
+      "**Org-specific CLIs**: None configured — `herdr`, `dsh`, `pi`, `rvpm`, `verdi`, `chezmoi`, `nb`, `pueue`, `tre`, `omp` appear in shell history/transcripts but no org affiliation is established"
+    ]
+  },
+  "voiceEnabled": true,
+  "disabledMcpJsonServers": [
+    "cloudflare-docs",
+    "cloudflare-workers-builds",
+    "cloudflare-workers-bindings",
+    "cloudflare-observability",
+    "clickhouse",
+    "firecrawl",
+    "magic",
+    "railway",
+    "PayPal",
+    "Stripe",
+    "supabase",
+    "vercel"
+  ]
+}

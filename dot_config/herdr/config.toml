@@ -30,7 +30,7 @@ name = "tokyo-night"
 # new_cwd = "follow"
 
 [update]
-channel = "stable"
+channel = "preview"
 version_check = false
 manifest_check = false
 

@@ -77,7 +77,14 @@
         "format-wifi": "󰤨 {essid}",
         "format-ethernet": "󰈀 {ipaddr}",
         "format-disconnected": "󰪝 Disconnected",
-        "tooltip": false
+        "tooltip": false,
+        "menu": "on-click",
+        "menu-file": "/home/kiyama/.config/waybar/network-menu.xml",
+        "menu-actions": {
+            "vpn_connect": "nmcli --wait 30 connection up uuid 2fc10e5c-48c1-4b85-98a2-ba41e2c497b9",
+            "vpn_disconnect": "nmcli --wait 15 connection down uuid 2fc10e5c-48c1-4b85-98a2-ba41e2c497b9",
+            "network_settings": "nm-connection-editor"
+        }
     },
     "cpu": {
         "interval": 2,

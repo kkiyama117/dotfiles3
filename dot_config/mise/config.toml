@@ -74,6 +74,7 @@ usage = "latest" # This is only for `mise completion`
 # LSP servers & tools (replaces mason.nvim; keep in sync with
 "github:informalsystems/quint" = "latest" # quint (specification language; standalone binary from GitHub releases — npm: backend is broken by a protobufjs packaging bug)
 "npm:@informalsystems/quint-language-server" = "latest" # quint-language-server (LSP for .qnt; separate npm package from quint)
+"aqua:tombi-toml/tombi" = "1.5.1"
 
 [settings.npm]
 package_manager = "pnpm"
