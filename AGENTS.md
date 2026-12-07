@@ -33,5 +33,4 @@ This file is itself one of the specs. To revise:
 ## AI Agent skills
 
 You must follow this local folder rule (especially documents under `docs` folder). 
-And you can use AI agents skill in `.agents/skills` folder.
 When using any skills and confliction occur between skills and local docs, use local rule normally; ask which should follow to user when you can't decide.
