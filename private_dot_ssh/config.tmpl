@@ -134,6 +134,26 @@ Host colored-lan
   RequestTTY yes
   ServerAliveInterval 60
 
+# GMKtec M6 Ultra (Arch Linux) in rabo
+Host vega
+  # Tailscale IP (MagicDNS: vega.colobus-powan.ts.net)
+  HostName 100.79.94.116
+  IdentityFile ~/.ssh/main
+  User kiyama
+  Port 22
+  IdentitiesOnly yes
+  ServerAliveInterval 60
+
+# Fallback: same LAN as polaris (Tailscale down).
+Host vega-lan
+  HostName 10.232.117.155
+  ProxyJump polaris
+  IdentityFile ~/.ssh/main
+  User kiyama
+  Port 22
+  IdentitiesOnly yes
+  ServerAliveInterval 60
+
 Host fornax
   HostName fornax
   IdentityFile ~/.ssh/fornax
